@@ -42,6 +42,13 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:38px
 .tag{font-size:12px;font-weight:600;color:var(--sage-d);border:1px solid var(--sage);border-radius:99px;padding:1px 9px;margin-right:6px}
 .warn{background:var(--wine);color:var(--ivory);padding:10px 16px;border-radius:14px;font-weight:600}
 ol.sub{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:-24px 0 32px}
+.search{flex:1 1 260px;max-width:420px;font:400 16px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px}
+.search:focus{outline:3px solid var(--wine);outline-offset:2px}
+.none{grid-column:1/-1;text-align:center;color:var(--soft);padding:24px 0}
+.sort{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+.sort button{font:600 14px Figtree,sans-serif;color:var(--sage-d);background:var(--card);border:1px solid var(--sage);border-radius:99px;padding:6px 14px;cursor:pointer}
+.sort button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
 @media (max-width:700px){.rhead{grid-template-columns:1fr;gap:28px;text-align:center}.hero{padding:32px 24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap" id="app"></div>
@@ -72,16 +79,27 @@ s:['roast corn in some avocado oil till golden and slightly crispy','mix in gree
 {id:'burrito-bowl',t:'healthy burrito bowl',p:'burritobowl',m:'Cilantro lime cauliflower rice under a cheesy bean and corn filling',g:['frozen riced cauliflower|riced_cauliflower','lime juice|lime_juice','taco seasoning|taco_seasoning','garlic powder|garlic_powder','black beans|black_beans','frozen corn|corn','mexican blend cheese|mexican_blend_cheese','greek yogurt|greek_yogurt','cilantro|cilantro','tomatoes|roma_tomato','lettuce|lettuce','avocado oil|oil','taco bell chipotle sauce|chipotle_sauce','pepperoncini rings|pepperoncini_rings'],
 s:[['in a pan, cook the frozen riced cauliflower in some avocado oil till it’s no longer soft and watery',['add in taco seasoning, lime juice, and garlic powder to taste','mix in fresh cilantro']],['in a separate pan, cook black beans and frozen corn in some water till warm',['mix in taco seasoning','mix in mexican blend cheese till melted']],'chop lettuce','dice tomatoes and pepperoncini rings','build bowl with riced cauliflower as the base','add in bean/corn filling, diced tomatoes, pepperoncini rings, chipotle sauce, and a dollop of greek yogurt','top with mexican cheese!']},
 {id:'mini-strawberry-cheesecakes',t:'mini strawberry cheesecakes',p:'cheesecake',m:'Cottage cheese & greek yogurt filling on an almond flour crust',g:['cottage cheese|cottage_cheese','greek yogurt|greek_yogurt','egg|egg','maple syrup|maple_syrup','vanilla bean paste|vanilla_extract','salt|salt','almond flour|almond_flour','avocado oil|oil','strawberries|strawberries','whipped cream|whipped_cream'],
-s:['preheat oven to 350 degrees fahrenheit','for the crust, mix together 1/2 cup almond flour, 1 tbsp avocado oil, 1/2 tbsp maple syrup, 1/2 tbsp vanilla bean paste & a pinch of salt','press crust into the bottom of a muffin pan and bake for 7 minutes','for the filling, mix together 1/2 cup cottage cheese, 1/2 cup greek yogurt, 1 egg, 1/6 cup maple syrup, 1 tsp vanilla bean paste & a pinch of salt','pour filling over the crusts and bake for ~30 minutes till desired texture','top with strawberries and whipped cream!']}
+s:['preheat oven to 350 degrees fahrenheit','for the crust, mix together 1/2 cup almond flour, 1 tbsp avocado oil, 1/2 tbsp maple syrup, 1/2 tbsp vanilla bean paste & a pinch of salt','press crust into the bottom of a muffin pan and bake for 7 minutes','for the filling, mix together 1/2 cup cottage cheese, 1/2 cup greek yogurt, 1 egg, 1/6 cup maple syrup, 1 tsp vanilla bean paste & a pinch of salt','pour filling over the crusts and bake for ~30 minutes till desired texture','top with strawberries and whipped cream!']},
+{id:'garlic-parmesan-crispy-tofu',t:'garlic parmesan crispy tofu',p:'tofu',m:'Yogurt-marinated torn tofu, baked crispy and tossed in garlic butter',g:['firm tofu (1 block)|tofu','olive oil|olive_oil','greek yogurt|greek_yogurt','smoked paprika|smoked_paprika','garlic|garlic','salt|salt','cornstarch|cornstarch','grated parmesan|parmasan_cheese','butter|butter','fresh parsley|parsley'],
+s:['preheat oven to 425 degrees fahrenheit','in a bowl, make the marinade by mixing oil, greek yogurt, paprika, garlic, salt, cornstarch, and parmesan till smooth','tear pressed tofu into small pieces (do not use a knife!)','gently coat tofu in marinade','bake in oven for 25-30 minutes (flip halfway)','melt butter in a pan over low heat','add garlic to melted butter and cook till fragrant, not burned','remove from heat and stir in fresh parsley and parmesan','toss baked tofu in garlic butter and serve!']}
 ];
+P.tofu='img/garlic-parmesan-crispy-tofu.jpg';
 const pic=(r,c='')=>r.p?`<div class="pic ${c}" role="img" aria-label="${r.t}" style="background-image:url(${P[r.p]})"></div>`:`<div class="pic empty ${c}"><span>photo coming soon</span></div>`;
 const ing=x=>{let o=x[0]=='~';if(o)x=x.slice(1);const[l,k]=x.split('|');return `<div class="ing">${I[k]?`<img src="${I[k]}" alt="">`:`<i>${l[0]}</i>`}<span>${l}</span>${o?'<span class="opt">optional</span>':''}</div>`};
 const step=s=>{if(Array.isArray(s))return `<li>${s[0]}<ol class="sub" type="a">${s[1].map(y=>`<li>${y}</li>`).join('')}</ol></li>`;
  if(s[0]=='!')return `<li><div class="warn">${s.slice(1)}</div></li>`;
  if(s[0]=='~')return `<li><span class="tag">optional</span>${s.slice(1)}</li>`;return `<li>${s}</li>`};
+let Q='';
+document.addEventListener('input',e=>{if(e.target.id!='q')return;Q=e.target.value;const g=document.getElementById('grid');if(g)g.innerHTML=cards()});
+let SORT='oldest';try{SORT=localStorage.getItem('recipeSort')||'oldest'}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;SORT=b.dataset.sort;try{localStorage.setItem('recipeSort',SORT)}catch(e){}route()});
 function home(){return `<div class="top"><span class="logo">my recipes</span></div>
 <section class="hero"><h1>what’s cooking?</h1></section>
-<div class="grid">${R.map(r=>`<a class="card" href="#/${r.id}">${pic(r)}<h2>${r.t}</h2><small>${r.g.length} ingredients</small></a>`).join('')}</div>`}
+<div class="tools"><input class="search" id="q" type="search" placeholder="search recipes or ingredients" aria-label="search recipes" autocomplete="off" value="${Q.replace(/"/g,'&quot;')}"><div class="sort" role="group" aria-label="sort recipes"><span>sort:</span><button type="button" data-sort="latest" aria-pressed="${SORT=='latest'}">latest added</button><button type="button" data-sort="oldest" aria-pressed="${SORT=='oldest'}">oldest first</button></div></div>
+<div class="grid" id="grid">${cards()}</div>`}
+function cards(){const w=Q.toLowerCase().split(/\s+/).filter(Boolean);
+ const list=(SORT=='latest'?[...R].reverse():R).filter(r=>{const h=[r.t,r.m||'',...r.g.map(x=>x.replace(/^~/,'').split('|')[0])].join(' ').toLowerCase();return w.every(x=>h.includes(x))});
+ return list.length?list.map(r=>`<a class="card" href="#/${r.id}">${pic(r)}<h2>${r.t}</h2><small>${r.g.length} ingredients</small></a>`).join(''):`<p class="none">no recipes match “${Q.replace(/</g,'&lt;')}”</p>`}
 function page(r){return `<div class="top"><a class="back" href="#/">← all recipes</a><span class="logo">my recipes</span></div>
 <header class="rhead">${pic(r)}<div><h1>${r.t}</h1></div></header>
 <h2 class="sec">ingredients</h2><div class="ings">${r.g.map(ing).join('')}</div>

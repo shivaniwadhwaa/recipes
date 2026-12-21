@@ -91,7 +91,7 @@ const step=s=>{if(Array.isArray(s))return `<li>${s[0]}<ol class="sub" type="a">$
  if(s[0]=='~')return `<li><span class="tag">optional</span>${s.slice(1)}</li>`;return `<li>${s}</li>`};
 let Q='';
 document.addEventListener('input',e=>{if(e.target.id!='q')return;Q=e.target.value;const g=document.getElementById('grid');if(g)g.innerHTML=cards()});
-let SORT='oldest';try{SORT=localStorage.getItem('recipeSort')||'oldest'}catch(e){}
+let SORT='latest';try{SORT=localStorage.getItem('recipeSort')||'latest'}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;SORT=b.dataset.sort;try{localStorage.setItem('recipeSort',SORT)}catch(e){}route()});
 function home(){return `<div class="top"><span class="logo">my recipes</span></div>
 <section class="hero"><h1>what’s cooking?</h1></section>
